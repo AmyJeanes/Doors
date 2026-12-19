@@ -56,6 +56,7 @@ local hooks={}
 ---@overload fun(self: gmod_door_exterior, name: "PreDrawPortal", id: string, func: fun(self: gmod_door_exterior, portal: linked_portal_door, ...))
 ---@overload fun(self: gmod_door_exterior, name: "PreOnRemove", id: string, func: fun(self: gmod_door_exterior, ...))
 ---@overload fun(self: gmod_door_exterior, name: "PreRenderPortal", id: string, func: fun(self: gmod_door_exterior, portal: linked_portal_door, depth: number, ...))
+---@overload fun(self: gmod_door_exterior, name: "ProvideInteriorPos", id: string, func: fun(self: gmod_door_exterior, e: gmod_door_interior, mins: Vector, maxs: Vector, arg4: boolean, ...))
 ---@overload fun(self: gmod_door_exterior, name: "SetupOwner", id: string, func: fun(self: gmod_door_exterior, ply: NULL|Player, ...))
 ---@overload fun(self: gmod_door_exterior, name: "ShouldAllowThickPortal", id: string, func: fun(self: gmod_door_exterior, portal: linked_portal_door, ...))
 ---@overload fun(self: gmod_door_exterior, name: "ShouldDraw", id: string, func: fun(self: gmod_door_exterior, ...))

@@ -40,6 +40,10 @@ if SERVER then
             start=vector_origin,
             endpos=vector_origin,
         }
+        local mins,maxs=td.mins,td.maxs
+        -- An addon may offer a position before the search (a cached or hand-picked spot)
+        local provided=self:CallHook("ProvideInteriorPos",e,mins,maxs,false)
+        if isvector(provided) then return provided end
         local max=16384
         local tries=GetConVar("doors_interior_tries"):GetInt()
         local targetframetime=1/30
@@ -62,6 +66,11 @@ if SERVER then
             then
                 highest = nowhere
             end
+        end
+        if not highest then
+            -- Or when the search found nothing (a map with no room for the interior)
+            provided=self:CallHook("ProvideInteriorPos",e,mins,maxs,true)
+            if isvector(provided) then return provided end
         end
         return highest
     end
