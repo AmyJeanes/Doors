@@ -55,6 +55,7 @@ local hooks={}
 ---@overload fun(self: gmod_door_interior, name: "SetupOwner", id: string, func: fun(self: gmod_door_interior, ply: NULL|Player, ...))
 ---@overload fun(self: gmod_door_interior, name: "SetupPosition", id: string, func: fun(self: gmod_door_interior, res: Vector, ...))
 ---@overload fun(self: gmod_door_interior, name: "ShouldAllowThickPortal", id: string, func: fun(self: gmod_door_interior, portal: linked_portal_door, ...))
+---@overload fun(self: gmod_door_interior, name: "ShouldCheckStuck", id: string, func: fun(self: gmod_door_interior, ply: Player, ...))
 ---@overload fun(self: gmod_door_interior, name: "ShouldDraw", id: string, func: fun(self: gmod_door_interior, ...))
 ---@overload fun(self: gmod_door_interior, name: "ShouldDrawCordonProp", id: string, func: fun(self: gmod_door_interior, prop: Entity, arg2: Player, ...))
 ---@overload fun(self: gmod_door_interior, name: "ShouldDrawGhost", id: string, func: fun(self: gmod_door_interior, ent: Entity, ghost: Entity, portal: linked_portal_door, exit: linked_portal_door, ...))

@@ -63,6 +63,9 @@ end
 ---@param ply Player
 function ENT:IsStuck(ply)
     if ply:GetMoveType()==MOVETYPE_NOCLIP then return false end
+    -- An addon that moves the player itself (where every hull trace hits the world, say) can
+    -- turn the check off for them. Shared: the predicted unstick needs both realms to agree.
+    if self:CallHook("ShouldCheckStuck",ply)==false then return false end
     local td=self:GetStuckTrace(ply)
     local tr=util.TraceHull(td)
     return tr.Hit
