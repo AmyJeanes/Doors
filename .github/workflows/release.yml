@@ -56,7 +56,7 @@ jobs:
     name: Publish to workshop
     needs: resolve
     if: needs.resolve.outputs.skip != 'true'
-    uses: AmyJeanes/gmod-addon-tools/.github/workflows/publish-workshop.yml@ffd21ce5e7caef8fb1c9ac8f54921e2eb6a9b7b3 # v0.33.6
+    uses: AmyJeanes/gmod-addon-tools/.github/workflows/publish-workshop.yml@9f2bd7c082352332afd3381b8ed1e1f361a6550a # v0.33.11
     with:
       addon: "Doors"
       workshop_id: "499280258"
